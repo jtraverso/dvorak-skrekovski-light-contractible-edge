@@ -74,3 +74,10 @@ between rotation systems and topological embeddings.
 - `comparator.json`, `formalization.yaml`.
 
 The Lean development is AI-written under the author's direction (see `formalization.yaml`).
+
+## Checks
+
+Lean `v4.35.0-rc3`, Mathlib `c55e6e786f49471c72fbddbec5415808896aec1e`: `lake build` succeeds; no
+`sorry`; `#print axioms` gives only `propext`, `Classical.choice` and `Quot.sound` for the three
+theorems; the elaborated statements and definitions of the Challenge and the Solution are identical
+(`pp.all`, see `checks/`).
