@@ -7,6 +7,7 @@ module
 
 public import DvorakSkrekovski.Key
 public import DvorakSkrekovski.Faces
+public import DvorakSkrekovski.Cap
 
 /-!
 # Lemma 8: non-contractible edges lie in separating triangles
@@ -190,7 +191,7 @@ theorem lemma8_core (ht : t = 11 ∨ t = 13) (hG : IsPlanar G) {a b c : V} (hab 
     obtain ⟨w, hw⟩ := not_sepContractible (hbad b' y hby (by omega))
     have hNb3 : ∀ w', G.Adj b' w' ↔ w' = y ∨ w' = a ∨ w' = z := fun w' => by
       rw [hNb'']; tauto
-    have hNa := nbr_subset_of_two_seps h3 hNb3 hay'.symm hyz' haz.symm hw (isSep_comm hs1)
+    have hNa := nbr_subset_of_two_seps h3 hNb3 hay'.symm hyz' haz hw (isSep_comm hs1)
     have hale := degree_le_three hNa
     have ha3 := h3.three_le_degree a
     exact hno3 ht a b' y hab hay hby (by omega) (by omega) (by omega)

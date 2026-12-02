@@ -48,7 +48,7 @@ theorem adj_of_degree_four {W : Type*} [Fintype W] [DecidableEq W] {H : SimpleGr
   set e1 := M.rot dw with he1
   set e0 := M.rot⁻¹ dw with he0
   have he1x : e1.fst = x := hfst dw
-  have he0x : e0.fst = x := by rw [← hfst, he0, Perm.apply_inv_self]
+  have he0x : e0.fst = x := by rw [← hfst, he0, perm_apply_inv_self]
   have hnk : ¬ H.Adj w k := fun h => by
     rcases hkN w h.symm with h' | h' | h'
     · exact hw.1 h'
@@ -66,7 +66,7 @@ theorem adj_of_degree_four {W : Type*} [Fintype W] [DecidableEq W] {H : SimpleGr
   -- the dart before `x → w` points to `y` or `z`
   have h0 : H.Adj e0.snd w := by
     have := hsat e0 he0x
-    rwa [he0, Perm.apply_inv_self] at this
+    rwa [he0, perm_apply_inv_self] at this
   have h0' : e0.snd = y ∨ e0.snd = z := by
     have := (hN e0.snd).1 (he0x ▸ e0.adj)
     rcases this with h | h | h | h
@@ -80,7 +80,7 @@ theorem adj_of_degree_four {W : Type*} [Fintype W] [DecidableEq W] {H : SimpleGr
     have he : e0 = e1 := by
       rw [SimpleGraph.Dart.ext_iff]
       exact Prod.ext (he0x.trans he1x.symm) h
-    have h2 : M.rot e1 = dw := by rw [← he, he0, Perm.apply_inv_self]
+    have h2 : M.rot e1 = dw := by rw [← he, he0, perm_apply_inv_self]
     have hsc : SameCycle M.rot dw dk := M.isRotationSystem.sameCycle dw dk rfl
     obtain ⟨n, hn⟩ := hsc.exists_nat_pow_eq
     have key : ∀ m : ℕ, (M.rot ^ m) dw = dw ∨ (M.rot ^ m) dw = e1 := by

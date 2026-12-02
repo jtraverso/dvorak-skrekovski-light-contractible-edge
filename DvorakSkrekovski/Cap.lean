@@ -224,8 +224,8 @@ theorem exists_nonadj_on_face {W : Type*} [Fintype W] [DecidableEq W] {H : Simpl
   have hg1x : g1.fst = d.fst := M.isRotationSystem.fst_apply d
   set t := M.facePerm g1 with ht
   set q := M.facePerm t with hq
-  have htv : t.fst = g1.snd := PlaneMap.fst_facePerm' M g1
-  have hqw : q.fst = t.snd := PlaneMap.fst_facePerm' M t
+  have htv : t.fst = g1.snd := pm_fst_facePerm M g1
+  have hqw : q.fst = t.snd := pm_fst_facePerm M t
   have hsc : SameCycle M.facePerm g1 q := ⟨2, by simp [hq, ht, pow_two]⟩
   -- `w ≠ x`
   have hwx : t.snd ≠ d.fst := by
@@ -254,15 +254,17 @@ theorem exists_nonadj_on_face {W : Type*} [Fintype W] [DecidableEq W] {H : Simpl
   set g2 : H.Dart := ⟨(d.fst, t.snd), hadj⟩ with hg2
   have hvw : g1.snd ≠ t.snd := fun h => t.adj.ne (htv.trans h)
   by_cases hd : SameCycle M.facePerm g1 g2
-  · have := PlaneMap.simple M h3 hd (hg1x.trans rfl)
-    exact hvw (congrArg (fun e : H.Dart => e.snd) this)
-  · have hfg2 : (M.facePerm g2).fst = t.snd := PlaneMap.fst_facePerm' M g2
-    rcases PlaneMap.two_faces M h3 (g₁ := g1) (g₂ := g2) (g₁' := q) (g₂' := M.facePerm g2)
+  · have := pm_simple M h3 hd (hg1x.trans rfl)
+    exact hvw (by have h' := congrArg (fun e : H.Dart => e.snd) this; exact h')
+  · have hfg2 : (M.facePerm g2).fst = t.snd := pm_fst_facePerm M g2
+    rcases pm_two_faces M h3 (g₁ := g1) (g₂ := g2) (g₁' := q) (g₂' := M.facePerm g2)
       hg1x (hqw.trans hfg2.symm) (by rw [hg1x, hqw]; exact hwx.symm) hsc ⟨1, by simp⟩ hd
       with ⟨h, -⟩ | ⟨-, h⟩
     · exact hvw (h.trans hqw)
     · have hdg : g2 = d := M.rot.injective h
-      have : t.snd = d.snd := congrArg (fun e : H.Dart => e.snd) hdg
+      have : t.snd = d.snd := by
+        have h' := congrArg (fun e : H.Dart => e.snd) hdg
+        exact h'
       have hadj' := t.adj
       rw [htv, this] at hadj'
       exact huv hadj'.symm

@@ -53,9 +53,21 @@ theorem closed_triPre {T A : Finset {v : V // v ≠ x₂ ∧ v ≠ x₃}}
     · exact Or.inl ((mem_triPre hd12 hd13).2 h')
     · exact Or.inr ((mem_triPre hd12 hd13).2 h')
 
+open Classical in
 /-- The vertices of the triangle with a neighbour in a set. -/
-def triSides (G : SimpleGraph V) (x₁ x₂ x₃ : V) (A0 : Finset V) : Finset V :=
+noncomputable def triSides (G : SimpleGraph V) (x₁ x₂ x₃ : V) (A0 : Finset V) : Finset V :=
   ({x₁, x₂, x₃} : Finset V).filter (fun c => ∃ a ∈ A0, G.Adj a c)
+
+theorem mem_triSides {A0 : Finset V} {c : V} :
+    c ∈ triSides G x₁ x₂ x₃ A0 ↔ InC x₁ x₂ x₃ c ∧ ∃ a ∈ A0, G.Adj a c := by
+  unfold triSides InC
+  simp
+
+theorem triSides_subset (A0 : Finset V) : triSides G x₁ x₂ x₃ A0 ⊆ {x₁, x₂, x₃} := by
+  intro c hc
+  have := (mem_triSides.1 hc).1
+  unfold InC at this
+  simpa using this
 
 include hN1 hN2 hN3 in
 /-- A vertex of the triangle has a single neighbour outside it. -/
@@ -74,12 +86,12 @@ include h3 h7 hd12 hd13 hd23 hN1 hN2 hN3 hy1 hy2 hy3 in
 /-- **`G / C` is `3`-connected.** -/
 theorem conn3_triContract : Conn3 (triContract G x₁ x₂ x₃) := by
   classical
-  set π := triMap hd12 hd13 with hπ
   set X := triX hd12 hd13 with hX
   refine ⟨by rw [card_triContract hd23]; omega, fun T hT ⟨A, hA, hAT, hcl, q, hqA, hqT⟩ => ?_⟩
   have hcl0 := closed_triPre hd12 hd13 hd23 hN1 hN2 hN3 hy1 hy2 hy3 hcl
-  have hval : ∀ a : {v : V // v ≠ x₂ ∧ v ≠ x₃}, π a.1 = a := triMap_val hd12 hd13
-  have hpreA : ∀ a ∈ A, a.1 ∈ triPre hd12 hd13 A := fun a ha =>
+  have hval : ∀ a : {v : V // v ≠ x₂ ∧ v ≠ x₃}, triMap hd12 hd13 a.1 = a := triMap_val hd12 hd13
+  have hpre : ∀ (S : Finset {v : V // v ≠ x₂ ∧ v ≠ x₃}) (a : {v : V // v ≠ x₂ ∧ v ≠ x₃}),
+      a ∈ S → a.1 ∈ triPre hd12 hd13 S := fun S a ha =>
     (mem_triPre hd12 hd13).2 (by rw [hval]; exact ha)
   obtain ⟨a0, ha0⟩ := hA
   by_cases hXT : X ∈ T
@@ -104,7 +116,7 @@ theorem conn3_triContract : Conn3 (triContract G x₁ x₂ x₃) := by
         rw [mem_triPre, triMap_of_C hd12 hd13 hvC] at hv
         exact hXS hv
       refine h3.false_of_closed (T := R ∪ triSides G x₁ x₂ x₃ (triPre hd12 hd13 S))
-        (F := triPre hd12 hd13 S) (w := s.1) ?_ (hpreA s hs) ?_ ?_ (q := o.1) ?_ ?_
+        (F := triPre hd12 hd13 S) (w := s.1) ?_ (hpre S s hs) ?_ ?_ (q := o.1) ?_ ?_
       · calc (R ∪ _).card ≤ R.card + _ := Finset.card_union_le _ _
           _ ≤ 2 := by omega
       · intro v hv hvT
@@ -114,9 +126,7 @@ theorem conn3_triContract : Conn3 (triContract G x₁ x₂ x₃) := by
           rw [Function.Embedding.subtype_apply, hval] at this
           exact Finset.disjoint_left.1 hST this (Finset.mem_of_mem_erase hr)
         · have hvC : InC x₁ x₂ x₃ v := by
-            have := (Finset.mem_filter.1 h).1
-            simp only [Finset.mem_insert, Finset.mem_singleton] at this
-            exact this
+            exact (mem_triSides.1 h).1
           exact hnC v hv hvC
       · intro a ha w hw
         rcases hcl1 a ha w hw with h | h
@@ -124,10 +134,8 @@ theorem conn3_triContract : Conn3 (triContract G x₁ x₂ x₃) := by
         · right
           rw [mem_triPre] at h
           by_cases hwC : InC x₁ x₂ x₃ w
-          · refine Finset.mem_union_right _ (Finset.mem_filter.2 ⟨?_, a, ha, hw⟩)
-            simp only [Finset.mem_insert, Finset.mem_singleton]
-            exact hwC
-          · refine Finset.mem_union_left _ (Finset.mem_map.2 ⟨π w, Finset.mem_erase.2
+          · exact Finset.mem_union_right _ (mem_triSides.2 ⟨hwC, a, ha, hw⟩)
+          · refine Finset.mem_union_left _ (Finset.mem_map.2 ⟨triMap hd12 hd13 w, Finset.mem_erase.2
               ⟨fun e => hwC ((triMap_eq_X_iff hd12 hd13).1 e), h⟩, ?_⟩)
             exact triMap_of_not hd12 hd13 hwC
       · rw [mem_triPre, hval]
@@ -137,8 +145,7 @@ theorem conn3_triContract : Conn3 (triContract G x₁ x₂ x₃) := by
         · obtain ⟨r, hr, hro⟩ := Finset.mem_map.1 h
           rw [Function.Embedding.subtype_apply] at hro
           exact hoT (Subtype.ext hro ▸ Finset.mem_of_mem_erase hr)
-        · have := (Finset.mem_filter.1 h).1
-          simp only [Finset.mem_insert, Finset.mem_singleton] at this
+        · have := (mem_triSides.1 h).1
           rcases this with h' | h' | h'
           · exact hoT (by rw [show o = X from Subtype.ext h']; exact hXT)
           · exact o.2.1 h'
@@ -154,11 +161,8 @@ theorem conn3_triContract : Conn3 (triContract G x₁ x₂ x₃) := by
         (triSides G x₁ x₂ x₃ (triPre hd12 hd13 B)) := by
       rw [Finset.disjoint_left]
       intro c hcA hcB
-      obtain ⟨hcC, a, ha, hac⟩ := Finset.mem_filter.1 hcA
-      obtain ⟨-, b, hb, hbc⟩ := Finset.mem_filter.1 hcB
-      have hcC' : InC x₁ x₂ x₃ c := by
-        simp only [Finset.mem_insert, Finset.mem_singleton] at hcC
-        exact hcC
+      obtain ⟨hcC', a, ha, hac⟩ := mem_triSides.1 hcA
+      obtain ⟨-, b, hb, hbc⟩ := mem_triSides.1 hcB
       have hanC : ¬ InC x₁ x₂ x₃ a := fun h => by
         rw [mem_triPre, triMap_of_C hd12 hd13 h] at ha
         exact hXA ha
@@ -170,8 +174,8 @@ theorem conn3_triContract : Conn3 (triContract G x₁ x₂ x₃) := by
       rw [mem_triPre] at ha hb
       simp [hB, ha] at hb
     have hsub := Finset.card_le_card (Finset.union_subset
-      (Finset.filter_subset _ ({x₁, x₂, x₃} : Finset V))
-      (Finset.filter_subset _ ({x₁, x₂, x₃} : Finset V)))
+      (triSides_subset (G := G) (x₁ := x₁) (x₂ := x₂) (x₃ := x₃) (triPre hd12 hd13 A))
+      (triSides_subset (G := G) (x₁ := x₁) (x₂ := x₂) (x₃ := x₃) (triPre hd12 hd13 B)))
     rw [Finset.card_union_of_disjoint hdisj] at hsub
     have := Finset.card_le_three (a := x₁) (b := x₂) (c := x₃)
     omega
@@ -180,9 +184,9 @@ theorem conn3_triContract : Conn3 (triContract G x₁ x₂ x₃) := by
       intro v hv
       rw [mem_triPre] at hv
       have hvC : ¬ InC x₁ x₂ x₃ v := fun h => hXT (by rw [triMap_of_C hd12 hd13 h] at hv; exact hv)
-      exact Finset.mem_map.2 ⟨π v, hv, triMap_of_not hd12 hd13 hvC⟩
+      exact Finset.mem_map.2 ⟨triMap hd12 hd13 v, hv, triMap_of_not hd12 hd13 hvC⟩
     refine h3.false_of_closed (T := triPre hd12 hd13 T) (F := triPre hd12 hd13 A) (w := a0.1)
-      ?_ (hpreA a0 ha0) ?_ hcl0 (q := q.1) ?_ ?_
+      ?_ (hpre A a0 ha0) ?_ hcl0 (q := q.1) ?_ ?_
     · calc (triPre hd12 hd13 T).card ≤ (T.map (Function.Embedding.subtype _)).card :=
           Finset.card_le_card hsub
         _ = T.card := Finset.card_map _

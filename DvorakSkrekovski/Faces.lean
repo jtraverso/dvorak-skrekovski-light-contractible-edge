@@ -64,24 +64,24 @@ theorem exists_transition {α : Type*} [Finite α] (π : Perm α) (P : α → Pr
       exact hno _ ⟨k, by simp⟩ ih
   exact hy (key n)
 
-namespace PlaneMap
+section PM
 
 variable (M : PlaneMap G)
 
-theorem fst_facePerm' (d : G.Dart) : (M.facePerm d).fst = d.snd := by
+theorem pm_fst_facePerm (d : G.Dart) : (M.facePerm d).fst = d.snd := by
   rw [M.facePerm_apply, M.isRotationSystem.fst_apply]
   rfl
 
-theorem facePerm_symm_eq (d : G.Dart) : M.facePerm d.symm = M.rot d := by
+theorem pm_facePerm_symm_eq (d : G.Dart) : M.facePerm d.symm = M.rot d := by
   rw [M.facePerm_apply, SimpleGraph.Dart.symm_symm]
 
 /-- Faces of a plane map of a `3`-connected graph are simple. -/
-theorem simple (h3 : Conn3 G) {g g' : G.Dart} (hs : SameCycle M.facePerm g g')
+theorem pm_simple (h3 : Conn3 G) {g g' : G.Dart} (hs : SameCycle M.facePerm g g')
     (hf : g.fst = g'.fst) : g = g' :=
   M.eq_of_sameCycle_face_of_fst (fun u _ _ => Finset.mem_univ u) (noSmallSep_univ h3)
     (numComponents_le_one_of_connected M.isRotationSystem h3.connected) hs hf
 
-theorem two_faces (h3 : Conn3 G) {g₁ g₂ g₁' g₂' : G.Dart}
+theorem pm_two_faces (h3 : Conn3 G) {g₁ g₂ g₁' g₂' : G.Dart}
     (hz : g₁.fst = g₂.fst) (hu : g₁'.fst = g₂'.fst) (hzu : g₁.fst ≠ g₁'.fst)
     (h₁ : SameCycle M.facePerm g₁ g₁') (h₂ : SameCycle M.facePerm g₂ g₂')
     (hdiff : ¬ SameCycle M.facePerm g₁ g₂) :
@@ -92,7 +92,7 @@ theorem two_faces (h3 : Conn3 G) {g₁ g₂ g₁' g₂' : G.Dart}
 /-- **Crossing a cut along a face.** Let the dart `q` leave a vertex `b ∈ S` towards a closed set
 `Y` avoiding `S`, and let the dart before `q` on its face (`d.symm`, where `q = rot d`) start in a
 set `X` disjoint from `Y`. Then the face of `q` passes through a vertex of `S` other than `b`. -/
-theorem face_crosses (h3 : Conn3 G) {S X Y : Finset V} (hYcl : Closed G S Y)
+theorem pm_face_crosses (h3 : Conn3 G) {S X Y : Finset V} (hYcl : Closed G S Y)
     (hYS : ∀ v ∈ Y, v ∉ S) (hXY : ∀ v ∈ X, v ∉ Y) {d : G.Dart} (hb : d.fst ∈ S)
     (hdX : d.snd ∈ X) (hqY : (M.rot d).snd ∈ Y) :
     ∃ g, SameCycle M.facePerm (M.rot d) g ∧ g.fst ∈ S ∧ g.fst ≠ d.fst := by
@@ -101,7 +101,9 @@ theorem face_crosses (h3 : Conn3 G) {S X Y : Finset V} (hYcl : Closed G S Y)
   have hqb : q.fst = d.fst := M.isRotationSystem.fst_apply d
   set g : ℕ → G.Dart := fun k => (M.facePerm ^ k) q with hg
   have hgsucc : ∀ k, (g (k + 1)).fst = (g k).snd := fun k => by
-    simp only [hg, pow_succ', Perm.mul_apply, fst_facePerm']
+    simp only [hg, pow_succ', Perm.mul_apply, pm_fst_facePerm]
+  have hg0 : g 0 = q := by simp [hg]
+  have hg1 : (g 1).fst = q.snd := by rw [hgsucc 0, hg0]
   have hex : ∃ k, 1 ≤ k ∧ (g k).fst ∈ S := by
     refine ⟨orderOf M.facePerm, orderOf_pos _, ?_⟩
     simp only [hg, pow_orderOf_eq_one, Perm.one_apply]
@@ -117,7 +119,7 @@ theorem face_crosses (h3 : Conn3 G) {S X Y : Finset V} (hYcl : Closed G S Y)
     | zero => omega
     | succ j ih =>
       rcases Nat.eq_zero_or_pos j with rfl | hjpos
-      · simp only [zero_add, hgsucc, hg, pow_zero, Perm.one_apply]
+      · rw [hg1]
         exact hqY
       · rw [hgsucc]
         exact hYcl.mem_of_adj (ih hjpos (by omega)) (g j).adj (by
@@ -125,12 +127,12 @@ theorem face_crosses (h3 : Conn3 G) {S X Y : Finset V} (hYcl : Closed G S Y)
   have hsame : ∀ k, SameCycle M.facePerm q (g k) := fun k => ⟨k, by simp [hg]⟩
   refine ⟨g i, hsame i, hiS, fun hib => ?_⟩
   -- the face returns to `b` only at `q`
-  have hgi : g i = q := (M.simple h3 (hsame i) (hib.trans hqb.symm)).symm
+  have hgi : g i = q := (pm_simple M h3 (hsame i) (hqb.trans hib.symm)).symm
   have hi2 : 2 ≤ i := by
     by_contra hlt
     have hi1' : i = 1 := by omega
     have : (g 1).fst ∈ Y := by
-      simp only [hgsucc, hg, pow_zero, Perm.one_apply]
+      rw [hg1]
       exact hqY
     rw [← hi1'] at this
     exact hYS _ this hiS
@@ -141,12 +143,12 @@ theorem face_crosses (h3 : Conn3 G) {S X Y : Finset V} (hYcl : Closed G S Y)
     omega
   have hgd : g (i - 1) = d.symm := by
     apply M.facePerm.injective
-    rw [hprev, facePerm_symm_eq]
+    rw [hprev, pm_facePerm_symm_eq]
   have := hY (i - 1) (by omega) (by omega)
   rw [hgd] at this
   exact hXY _ hdX this
 
-end PlaneMap
+end PM
 
 /-- **Two vertices of a three-cut share a face.** -/
 theorem exists_common_face (h3 : Conn3 G) (M : PlaneMap G) {a b c : V} {E E' : Finset V}
@@ -167,7 +169,7 @@ theorem exists_common_face (h3 : Conn3 G) (M : PlaneMap G) {a b c : V} {E E' : F
     by_cases hdS : d.snd ∈ ({a, b, c} : Finset V)
     · rcases (hS _).1 hdS with h | h | h
       · exact Or.inr (Or.inr h)
-      · exact absurd (hd.symm.trans h.symm) d.adj.ne
+      · exact absurd (hd.trans h.symm) d.adj.ne
       · exact absurd (hd ▸ h ▸ d.adj) hbc
     · rcases hs.mem_or hdS with h | h
       · exact Or.inl h
@@ -204,7 +206,7 @@ theorem exists_common_face (h3 : Conn3 G) (M : PlaneMap G) {a b c : V} {E E' : F
       (M.rot d).snd ∈ Y → (∃ p q : G.Dart, p.fst = b ∧ q.fst = c ∧ SameCycle M.facePerm p q) ∨
         ∃ g, SameCycle M.facePerm (M.rot d) g ∧ g.fst = a := by
     intro d X Y hdb hYcl hYS hXY hdX hqY
-    obtain ⟨g, hgc, hgS, hgb⟩ := M.face_crosses h3 hYcl hYS hXY (hdb ▸ hbS) hdX hqY
+    obtain ⟨g, hgc, hgS, hgb⟩ := pm_face_crosses M h3 hYcl hYS hXY (hdb ▸ hbS) hdX hqY
     rw [hdb] at hgb
     rcases (hS _).1 hgS with h | h | h
     · exact Or.inr ⟨g, hgc, h⟩
@@ -218,7 +220,7 @@ theorem exists_common_face (h3 : Conn3 G) (M : PlaneMap G) {a b c : V} {E E' : F
   have hE'E : ∀ v ∈ E', v ∉ E := fun v hv => (hs.right hv).2
   -- the face after the dart `b → a` contains a dart leaving `a`
   have hface_a : ∀ q : G.Dart, q.snd = a → ∃ g, SameCycle M.facePerm q g ∧ g.fst = a :=
-    fun q hq => ⟨M.facePerm q, ⟨1, by simp⟩, (M.fst_facePerm' q).trans hq⟩
+    fun q hq => ⟨M.facePerm q, ⟨1, by simp⟩, (pm_fst_facePerm M q).trans hq⟩
   have hq12 : ¬ SameCycle M.facePerm q1 q2 → True := fun _ => trivial
   clear hq12
   rcases hq1 with hq1E | hq1a
@@ -226,21 +228,21 @@ theorem exists_common_face (h3 : Conn3 G) (M : PlaneMap G) {a b c : V} {E E' : F
     · exact hdone
     have hdiff : ¬ SameCycle M.facePerm q1 q2 := by
       intro h
-      have := M.simple h3 h (hq1b.trans hq2b.symm)
+      have := pm_simple M h3 h (hq1b.trans hq2b.symm)
       rcases hq2 with h2 | h2
       · exact hEE' _ hq1E (this ▸ h2)
-      · exact haE (this ▸ h2 ▸ hq1E)
+      · exact haE (by rw [← h2, ← this]; exact hq1E)
     rcases hq2 with hq2E' | hq2a
     · rcases pure d2 E E' hd2b hE'cl hE'S hEE' hd2 hq2E' with hdone | ⟨g2, hg2c, hg2a⟩
       · exact hdone
       exfalso
-      rcases M.two_faces h3 (hq1b.trans hq2b.symm) (hg1a.trans hg2a.symm)
+      rcases pm_two_faces M h3 (hq1b.trans hq2b.symm) (hg1a.trans hg2a.symm)
         (by rw [hq1b, hg1a]; exact hab) hg1c hg2c hdiff with ⟨h, -⟩ | ⟨h, -⟩
       · exact haE (h.trans hg1a ▸ hq1E)
       · exact haE' (h.trans hg1a ▸ hq2E')
     · exfalso
       obtain ⟨g2, hg2c, hg2a⟩ := hface_a q2 hq2a
-      rcases M.two_faces h3 (hq1b.trans hq2b.symm) (hg1a.trans hg2a.symm)
+      rcases pm_two_faces M h3 (hq1b.trans hq2b.symm) (hg1a.trans hg2a.symm)
         (by rw [hq1b, hg1a]; exact hab) hg1c hg2c hdiff with ⟨h, -⟩ | ⟨-, h⟩
       · exact haE (h.trans hg1a ▸ hq1E)
       · have : q2 = d1 := M.rot.injective h
@@ -253,10 +255,10 @@ theorem exists_common_face (h3 : Conn3 G) (M : PlaneMap G) {a b c : V} {E E' : F
       exfalso
       have hdiff : ¬ SameCycle M.facePerm q2 q1 := by
         intro h
-        have := M.simple h3 h (hq2b.trans hq1b.symm)
-        exact haE' (this ▸ hq1a ▸ hq2E')
+        have := pm_simple M h3 h (hq2b.trans hq1b.symm)
+        exact haE' (by rw [← hq1a, ← this]; exact hq2E')
       obtain ⟨g1, hg1c, hg1a⟩ := hface_a q1 hq1a
-      rcases M.two_faces h3 (hq2b.trans hq1b.symm) (hg2a.trans hg1a.symm)
+      rcases pm_two_faces M h3 (hq2b.trans hq1b.symm) (hg2a.trans hg1a.symm)
         (by rw [hq2b, hg2a]; exact hab) hg2c hg1c hdiff with ⟨h, -⟩ | ⟨-, h⟩
       · exact haE' (h.trans hg2a ▸ hq2E')
       · have : q1 = d2 := M.rot.injective h

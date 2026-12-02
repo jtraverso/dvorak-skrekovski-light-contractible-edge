@@ -1,0 +1,127 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A theorem about a contractible and light edge (Dvořák–Škrekovski)"
+  description: >-
+    A Lean 4 / Mathlib formalization of Z. Dvořák and R. Škrekovski, A theorem about a
+    contractible and light edge (SIAM J. Discrete Math. 2006), for finite simple graphs with the
+    combinatorial planarity (genus-zero rotation systems) of the registered entries Kuratowski's
+    theorem and Kotzig's theorem on light edges. The weight of an edge uv is deg u + deg v. Theorem
+    3: every 3-connected planar graph with at least five vertices (other than K4) has an edge of
+    weight at most 13 whose contraction is 3-connected, and one of weight at most 11 if the minimum
+    degree is at least four (dvorak_skrekovski). Lemma 1: if a triangle xyz bounds a face (the
+    graph with a new vertex joined to x, y, z only is planar) of a 3-connected planar graph with at
+    least five vertices, there is an edge avoiding x, y, z of weight at most 13, and at most 11 if
+    all other vertices have degree at least four (light_edge_avoiding_face). Corollary 1: every
+    3-connected planar graph is obtained from K4 by successive splittings of vertices of degree at
+    most 11 through 3-connected planar graphs (splitConstructible). Three statements.
+  authors:
+    - "Juan Pablo Traverso Gianini"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Juan Pablo Traverso Gianini"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C10", "05C40", "05C07"]
+
+repository:
+  role: "substantive-development"
+
+sources:
+  - title: "A theorem about a contractible and light edge"
+    authors:
+      - "Zdeněk Dvořák"
+      - "Riste Škrekovski"
+    type: "paper"
+    location: "SIAM J. Discrete Math. 20 (2006), no. 1, 55–61. doi:10.1137/05062189X"
+    relationship: "formalizes"
+    note: >-
+      Theorem 3, Lemma 1 and Corollary 1 are formalized. The proof follows the paper's minimal
+      counterexample (fewest vertices, then most edges) with these changes: Lemmas 6–7 are
+      replaced by graph-theoretic statements about separating triples, the only facial fact used
+      being that two non-adjacent vertices of a 3-cut share a face; Case 1 of Lemma 8 is closed by
+      Lemma 3 and Lemma 5 directly; Lemma 1 is proved by a discharging argument relative to the
+      capped triangle instead of gluing copies into a double wheel; only the direction of Lemma 4
+      used in Lemma 5 is proved. The formalization is by a different author; the article's
+      authors were not involved.
+    license: "all rights reserved"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "PALOMAR-2026-11-01-000023 (jtraverso/kotzig-light-edges @ ccf55b1)"
+    relationship: "builds-on"
+    note: >-
+      Pinned dependency: Kotzig.kotzig_borodin, Kotzig.light_edge_minDegree_four,
+      Kotzig.ThreeConnected, the dart charges and Euler sum (Kotzig.sum_charge, Kotzig.fLen) and
+      the arithmetic lemmas Kotzig.arith_three, Kotzig.arith_four.
+  - id: "PALOMAR-2026-10-15-000018 (jtraverso/kuratowski @ 696ec89)"
+    relationship: "builds-on"
+    note: >-
+      Transitive dependency. Planarity definitions (copied verbatim in the Challenge), plane maps,
+      minor-closedness of planarity, adding an edge inside a face (exists_planeMap_addEdge), simple
+      faces and the two-faces lemma, and Thomassen's contractible-edge lemma
+      (exists_contractible_edge_of_noSmallSep).
+
+status:
+  scope: >-
+    Theorem 3, Lemma 1 and Corollary 1 are proved for all finite simple graphs. Not formalized: the
+    optimality examples for the bounds 13 and 11, Steinitz's theorem, Tutte's Theorem 2 in its
+    general form, and the correspondence between rotation systems and topological embeddings.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code (Anthropic)"
+      tool_setup: >-
+        Read the paper, designed the graph-theoretic replacements of Lemmas 6–7 and the relative
+        discharging for Lemma 1, wrote the Lean development (DvorakSkrekovski/), the
+        Challenge/Solution pair and the packaging under the author's direction. Checked with a
+        local build, #print axioms and a comparison of the elaborated Challenge and Solution
+        statements and definitions (pp.all) (Lean v4.35.0-rc3, Mathlib
+        c55e6e786f49471c72fbddbec5415808896aec1e).
+      cost:
+        wall_time: "about a day"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "Natural-language instructions, directed by the author."
+  spend_usd: "subscription-based"
+  notes: >-
+    The Lean development is AI-written under the author's direction and mechanically verified: no
+    sorry, axioms limited to propext, Classical.choice and Quot.sound, identical elaborated
+    statements and definitions in the Challenge and the Solution.
+
+fidelity:
+  divergences: >-
+    Graphs are Mathlib SimpleGraphs on a finite vertex type; "G ≠ K4" is "at least five vertices"
+    (a 3-connected graph on four vertices is K4). Planarity is the existence of a genus-zero
+    rotation system; "xyz is the outer face" in Lemma 1 is the planarity of the graph obtained by
+    adding a vertex adjacent exactly to x, y, z (equivalently, xyz bounds a face of some plane
+    embedding). In Corollary 1 the splitting is expressed through edge contraction: G arises from
+    G / uv by splitting the contracted vertex, whose degree is at most 11, and every graph of the
+    sequence is 3-connected and planar. Corollary 1 is stated for vertex types in Type.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 (AI agent in Claude Code, acting for the author)"
+  notes: >-
+    Agent review by Claude Opus 5.5, distinct from the mechanical verification: the statements
+    were checked against the paper and on small cases (K4 is excluded; the 5-wheel and the
+    triangular prism have light contractible edges; in the prism with its top triangle as face,
+    Lemma 1 gives a bottom edge of weight 6). No independent human review has been performed.
+
+alignment:
+  namespace: "DvorakSkrekovskiTheorem"
+  statements:
+    - {source: "Dvořák–Škrekovski 2006, Theorem 3", lean: "DvorakSkrekovskiTheorem.dvorak_skrekovski", module: "DvorakSkrekovskiChallenge", status: "proved"}
+    - {source: "Dvořák–Škrekovski 2006, Lemma 1", lean: "DvorakSkrekovskiTheorem.light_edge_avoiding_face", module: "DvorakSkrekovskiChallenge", status: "proved"}
+    - {source: "Dvořák–Škrekovski 2006, Corollary 1", lean: "DvorakSkrekovskiTheorem.splitConstructible", module: "DvorakSkrekovskiChallenge", status: "proved"}
+
+acknowledgements: >-
+  Mathlib and the Lean community.

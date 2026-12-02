@@ -185,7 +185,7 @@ theorem endgame (t : ℕ) (ht : t = 11 ∨ t = 13) (h3 : Conn3 G) (hG : IsPlanar
     have hQC : ∀ x ∈ Q, x ∉ C := by
       intro x hx hxC
       have hxc0 : x ≠ c0 := fun e => (hQ.right hc0Q').2 (e ▸ hx)
-      exact (hQ.left hx).2 (hQ.memL_of_adj hx (hCadj x hxC c0 hc0C hxc0) (hQ.right hc0Q').1)
+      exact (hQ.right hc0Q').2 (hQ.memL_of_adj hx (hCadj x hxC c0 hc0C hxc0) (hQ.right hc0Q').1)
     set D := Q.filter (· ∈ K) with hD
     have hDm : ∀ x, x ∈ D ↔ x ∈ Q ∧ x ∈ K := fun x => by simp [hD]
     have hDcl : Closed G {u, v, w} D := by

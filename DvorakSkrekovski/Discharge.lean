@@ -39,6 +39,8 @@ open Equiv Equiv.Perm LeanPool.K5MinorFreeChoosability Kotzig
 
 variable {W : Type*} [Fintype W] [DecidableEq W] {H : SimpleGraph W} [DecidableRel H.Adj]
 
+theorem perm_inv_apply_self' {α : Type*} (π : Perm α) (x : α) : π⁻¹ (π x) = x := by simp
+
 /-- An interior vertex (outside `X`) of degree at most five. -/
 def SmallI (H : SimpleGraph W) [DecidableRel H.Adj] (X : Finset W) (v : W) : Prop :=
   v ∉ X ∧ H.degree v ≤ 5
@@ -149,8 +151,8 @@ theorem face_sum_nonnegI (hδ : ∀ v, 2 ≤ H.degree v)
 abbrev outDarts (v : W) : Finset H.Dart := Finset.univ.filter (fun d : H.Dart => d.fst = v)
 
 theorem vsum_eq (v : W) (hpos : 0 < H.degree v) :
-    ∑ d ∈ outDarts v, vPart M X d = (H.degree v - 6 : ℚ) + H.degree v * takeI H X v -
-      ∑ d ∈ outDarts v, takeI H X d.snd + ∑ d ∈ outDarts v, specVal M X d.symm := by
+    ∑ d ∈ outDarts (H := H) v, vPart M X d = (H.degree v - 6 : ℚ) + H.degree v * takeI H X v -
+      ∑ d ∈ outDarts (H := H) v, takeI H X d.snd + ∑ d ∈ outDarts (H := H) v, specVal M X d.symm := by
   have hFk : (outDarts (H := H) v).card = H.degree v := H.dart_fst_fiber_card_eq_degree v
   have hmem : ∀ d ∈ outDarts (H := H) v, d.fst = v := fun d hd => (Finset.mem_filter.1 hd).2
   simp only [vPart, Finset.sum_add_distrib, Finset.sum_sub_distrib]
@@ -169,7 +171,7 @@ theorem vsum_nonneg_interior (δ Wt : ℕ) (hδ3 : 3 ≤ δ) (hdeg : ∀ v, v �
     (hlight : ∀ u v, H.Adj u v → u ∉ X → v ∉ X → Wt ≤ H.degree u + H.degree v) (hW : 11 ≤ Wt)
     (harith : ∀ (k s : ℕ) (L : ℚ), 6 ≤ k → s ≤ k → (0 < s → max δ (Wt - k) ≤ 5) → 0 ≤ L →
       (2 * s - k : ℚ) ≤ L → 0 ≤ (k : ℚ) - 6 - s * (6 / ((max δ (Wt - k) : ℕ) : ℚ) - 1) + L)
-    {v : W} (hvX : v ∉ X) : 0 ≤ ∑ d ∈ outDarts v, vPart M X d := by
+    {v : W} (hvX : v ∉ X) : 0 ≤ ∑ d ∈ outDarts (H := H) v, vPart M X d := by
   set F := outDarts (H := H) v with hF
   have hFk : F.card = H.degree v := H.dart_fst_fiber_card_eq_degree v
   have hk3 : 3 ≤ H.degree v := hδ3.trans (hdeg v hvX)
@@ -283,7 +285,7 @@ neighbours and `τ = 6 / δ - 1`. -/
 theorem vsum_ge_special (δ : ℕ) (hδ3 : 3 ≤ δ) (hdeg : ∀ v, v ∉ X → δ ≤ H.degree v)
     {x : W} (hxX : x ∈ X) (hpos : 0 < H.degree x) :
     (H.degree x - 6 : ℚ) - ((outDarts (H := H) x).filter (fun d => SmallI H X d.snd)).card *
-      (6 / (δ : ℚ) - 1) ≤ ∑ d ∈ outDarts x, vPart M X d := by
+      (6 / (δ : ℚ) - 1) ≤ ∑ d ∈ outDarts (H := H) x, vPart M X d := by
   rw [vsum_eq M X x hpos]
   have htx : takeI H X x = 0 := by
     unfold takeI
@@ -341,15 +343,15 @@ theorem two_mul_card_small_add_two_le {k x : W} (hkX : k ∈ X) (hxk : H.Adj x k
   -- `rot (x → k)` and the dart before `x → k` point to special vertices
   have hrX : r.snd ∈ X := hkN _ (hsat kd rfl)
   have hprevX : (M.rot⁻¹ kd).snd ∈ X := by
-    have h := hsat (M.rot⁻¹ kd) (by rw [← hrotfst, Perm.apply_inv_self])
-    rw [Perm.apply_inv_self] at h
+    have h := hsat (M.rot⁻¹ kd) (by rw [← hrotfst, perm_apply_inv_self])
+    rw [perm_apply_inv_self] at h
     exact hkN _ h.symm
   have hkdS : kd ∉ S := fun h => (Finset.mem_filter.1 h).2.1 hkX
   have hrS : r ∉ S := fun h => (Finset.mem_filter.1 h).2.1 hrX
   have hkd_img : kd ∉ S.image M.rot := by
     intro h
     obtain ⟨d, hd, hdk⟩ := Finset.mem_image.1 h
-    have : d = M.rot⁻¹ kd := by rw [← hdk, Perm.inv_apply_self]
+    have : d = M.rot⁻¹ kd := by rw [← hdk, perm_inv_apply_self']
     rw [this] at hd
     exact (Finset.mem_filter.1 hd).2.1 hprevX
   have hr_img : r ∉ S.image M.rot := by
@@ -477,7 +479,9 @@ theorem false_of_capped (M : PlaneMap H) {k x₁ x₂ x₃ : W}
   -- special vertices
   have hτ : 6 / (δ : ℚ) - 1 ≤ 1 := by
     have : (3 : ℚ) ≤ δ := by exact_mod_cast hδ3
-    rw [div_le_iff₀ (by linarith)]
+    have h2 : (6 : ℚ) / δ ≤ 2 := by
+      rw [div_le_iff₀ (by linarith)]
+      linarith
     linarith
   have hx : ∀ x, x = x₁ ∨ x = x₂ ∨ x = x₃ →
       (H.degree x : ℚ) / 2 - 5 ≤ ∑ d ∈ outDarts (H := H) x, vPart M X d := by

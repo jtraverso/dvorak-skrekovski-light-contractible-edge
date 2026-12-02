@@ -140,7 +140,8 @@ include hd12 hd13 hd23 hy12 hy13 hy23 in
 theorem yOf_inj {c c' : V} (hc : InC x₁ x₂ x₃ c) (hc' : InC x₁ x₂ x₃ c')
     (h : yOf x₁ x₂ y₁ y₂ y₃ c = yOf x₁ x₂ y₁ y₂ y₃ c') : c = c' := by
   unfold yOf InC at *
-  rcases hc with rfl | rfl | rfl <;> rcases hc' with rfl | rfl | rfl <;> simp_all
+  rcases hc with h1 | h1 | h1 <;> rcases hc' with h2 | h2 | h2 <;> rw [h1, h2] at h ⊢ <;>
+    simp_all [Ne.symm hd12, Ne.symm hd13, Ne.symm hd23]
 
 include hd12 hd13 hd23 hN1 hN2 hN3 hy1 hy2 hy3 in
 /-- The triangle is a clique. -/
@@ -167,7 +168,7 @@ theorem exists_side_noC {S : Finset V} (hs : IsSep G S) {c0 : V} (hc0 : InC x₁
   by_cases hvc : v = c0
   · exact (hQ.right hc0Q').2 (hvc ▸ hv)
   · have hadj := adj_C hd12 hd13 hd23 hN1 hN2 hN3 hy1 hy2 hy3 hvC hc0 hvc
-    exact (hQ.left hv).2 (hQ.memL_of_adj hv hadj (hQ.right hc0Q').1)
+    exact (hQ.right hc0Q').2 (hQ.memL_of_adj hv hadj (hQ.right hc0Q').1)
 
 include hd12 hd13 hd23 hN1 hN2 hN3 hy1 hy2 hy3 in
 /-- Pushing a side avoiding the triangle to `G / C`. -/
