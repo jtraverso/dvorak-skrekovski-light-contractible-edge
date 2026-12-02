@@ -1,0 +1,30 @@
+name = "dvorak_skrekovski"
+version = "0.1.0"
+defaultTargets = ["DvorakSkrekovski", "DvorakSkrekovskiChallenge", "DvorakSkrekovskiSolution"]
+requiresModuleSystem = true
+
+[leanOptions]
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0-rc3"
+
+[[require]]
+name = "kotzig"
+git = "https://github.com/jtraverso/kotzig-light-edges"
+rev = "ccf55b1b968743ee5952ef4c9d78c88520f86bc2"
+
+[[lean_lib]]
+name = "DvorakSkrekovski"
+globs = ["DvorakSkrekovski.+"]
+
+[[lean_lib]]
+name = "DvorakSkrekovskiChallenge"
+roots = ["DvorakSkrekovskiChallenge"]
+
+[[lean_lib]]
+name = "DvorakSkrekovskiSolution"
+roots = ["DvorakSkrekovskiSolution"]

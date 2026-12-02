@@ -1,0 +1,16 @@
+{
+  "challenge_module": "DvorakSkrekovskiChallenge",
+  "solution_module": "DvorakSkrekovskiSolution",
+  "theorem_names": [
+    "DvorakSkrekovskiTheorem.dvorak_skrekovski",
+    "DvorakSkrekovskiTheorem.light_edge_avoiding_face",
+    "DvorakSkrekovskiTheorem.splitConstructible"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
