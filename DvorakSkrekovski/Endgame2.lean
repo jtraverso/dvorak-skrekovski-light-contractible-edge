@@ -58,7 +58,8 @@ theorem isPlanar_cap_onSide (hG : IsPlanar G) (h3 : Conn3 G)
     · rw [Finset.disjoint_left]
       intro x hx hxC
       have := hRK' x hx
-      simp [hK', hxC] at this
+      simp only [hK', Finset.mem_sdiff, Finset.mem_univ, Finset.mem_union, true_and, not_or] at this
+      exact this.2 hxC
     · intro h
       have := hRK' k h
       simp [hK', hk] at this
@@ -101,8 +102,8 @@ theorem isPlanar_cap_onSide (hG : IsPlanar G) (h3 : Conn3 G)
           rcases ha with h | h | h <;> rw [h] <;> simp [hC]
         obtain ⟨r, hr, har⟩ := hadjR a.1 haC
         exact ⟨a.1, Finset.mem_singleton_self _, r, hr, har⟩
-      · exact ⟨a.1, Finset.mem_singleton_self _, b.1, Finset.mem_singleton_self _,
-          capGraph_adj_some.1 hoo'⟩
+      · have h' := capGraph_adj_some.1 hoo'
+        exact ⟨a.1, Finset.mem_singleton_self _, b.1, Finset.mem_singleton_self _, h'⟩
   }⟩
 
 end Cap

@@ -59,14 +59,12 @@ theorem sepContractible_of_triContract_X {c y : V} (hcC : InC x₁ x₂ x₃ c)
     (hc : SepContractible (triContract G x₁ x₂ x₃) (triX hd12 hd13) (triMap hd12 hd13 y)) :
     SepContractible G c y := by
   classical
-  set π := triMap hd12 hd13 with hπ
-  set X := triX hd12 hd13 with hX
   intro s hs
   obtain ⟨-, hcs, hys⟩ := h3.ne_of_sep hs
-  have hπC : ∀ {w : V}, InC x₁ x₂ x₃ w → π w = X := fun h => triMap_of_C hd12 hd13 h
-  have hπinj : ∀ {w w' : V}, ¬ InC x₁ x₂ x₃ w → ¬ InC x₁ x₂ x₃ w' → π w = π w' → w = w' :=
+  have hπC : ∀ {w : V}, InC x₁ x₂ x₃ w → (triMap hd12 hd13) w = (triX hd12 hd13) := fun h => triMap_of_C hd12 hd13 h
+  have hπinj : ∀ {w w' : V}, ¬ InC x₁ x₂ x₃ w → ¬ InC x₁ x₂ x₃ w' → (triMap hd12 hd13) w = (triMap hd12 hd13) w' → w = w' :=
     fun h h' e => triMap_inj hd12 hd13 h h' e
-  have hπX : ∀ {w : V}, π w = X → InC x₁ x₂ x₃ w := fun h => (triMap_eq_X_iff hd12 hd13).1 h
+  have hπX : ∀ {w : V}, (triMap hd12 hd13) w = (triX hd12 hd13) → InC x₁ x₂ x₃ w := fun h => (triMap_eq_X_iff hd12 hd13).1 h
   have hSm : ∀ w, w ∈ ({c, y, s} : Finset V) ↔ w = c ∨ w = y ∨ w = s := fun w => by simp
   have hyeq := yOf_spec hd12 hd13 hd23 hN1 hN2 hN3 hy1 hy2 hy3 hcC hyC hcy
   obtain ⟨c0, hc0, hc0c, hc0s⟩ := exists_C_ne hd12 hd13 hd23 c s
@@ -78,7 +76,7 @@ theorem sepContractible_of_triContract_X {c y : V} (hcC : InC x₁ x₂ x₃ c)
     · exact hc0s h
   obtain ⟨Q, Q', hQ, hc0Q', hQC⟩ :=
     exists_side_noC hd12 hd13 hd23 hN1 hN2 hN3 hy1 hy2 hy3 hs hc0 hc0S
-  have hnotQ : ∀ {w : V}, ¬ InC x₁ x₂ x₃ w → w ∉ Q → π w ∉ Q.image π := by
+  have hnotQ : ∀ {w : V}, ¬ InC x₁ x₂ x₃ w → w ∉ Q → (triMap hd12 hd13) w ∉ Q.image (triMap hd12 hd13) := by
     intro w hw hwQ h
     obtain ⟨q, hq, e⟩ := Finset.mem_image.1 h
     exact hwQ (hπinj (hQC q hq) hw e ▸ hq)
@@ -94,12 +92,12 @@ theorem sepContractible_of_triContract_X {c y : V} (hcC : InC x₁ x₂ x₃ c)
       · exact absurd (yOf_inj hd12 hd13 hd23 hy12 hy13 hy23 hm hcC (h.trans hyeq)) hmc
       · exact Or.inr h
   -- the side `Q` of `G` gives a side of `G / C`
-  have push : ∀ Tc : Finset {v : V // v ≠ x₂ ∧ v ≠ x₃}, X ∈ Tc → π y ∈ Tc →
-      (¬ InC x₁ x₂ x₃ s → π s ∈ Tc) → (∀ q ∈ Q, π q ∉ Tc) → ∀ r ∈ Q', ¬ InC x₁ x₂ x₃ r →
-      π r ∉ Tc → IsSep (triContract G x₁ x₂ x₃) Tc := by
+  have push : ∀ Tc : Finset {v : V // v ≠ x₂ ∧ v ≠ x₃}, (triX hd12 hd13) ∈ Tc → (triMap hd12 hd13) y ∈ Tc →
+      (¬ InC x₁ x₂ x₃ s → (triMap hd12 hd13) s ∈ Tc) → (∀ q ∈ Q, (triMap hd12 hd13) q ∉ Tc) → ∀ r ∈ Q', ¬ InC x₁ x₂ x₃ r →
+      (triMap hd12 hd13) r ∉ Tc → IsSep (triContract G x₁ x₂ x₃) Tc := by
     intro Tc hXT hyT hsT hdisj r hr hrC hrT
     obtain ⟨q, hq⟩ := hQ.1
-    refine ⟨Q.image π, ⟨π q, Finset.mem_image_of_mem _ hq⟩, Finset.disjoint_left.2 ?_, ?_, π r,
+    refine ⟨Q.image (triMap hd12 hd13), ⟨(triMap hd12 hd13) q, Finset.mem_image_of_mem _ hq⟩, Finset.disjoint_left.2 ?_, ?_, (triMap hd12 hd13) r,
       hnotQ hrC (hQ.right hr).2, hrT⟩
     · intro a ha
       obtain ⟨q', hq', rfl⟩ := Finset.mem_image.1 ha
@@ -112,10 +110,10 @@ theorem sepContractible_of_triContract_X {c y : V} (hcC : InC x₁ x₂ x₃ c)
       · exact hsT hwC
   have hc0Qc : c0 ∈ Q' := hc0Q'
   by_cases hsC : InC x₁ x₂ x₃ s
-  · -- the separator of `G / C` is `{X, π y}`
+  · -- the separator of `G / C` is `{(triX hd12 hd13), (triMap hd12 hd13) y}`
     rcases hyQ' c0 hc0 hc0Q' hc0c with h | h
     · have hy0C := (yOf_adj hd12 hd13 hd23 hN1 hN2 hN3 hy1 hy2 hy3 hc0).2
-      refine hc X (push {X, π y, X} (by simp) (by simp) (fun h => absurd hsC h) ?_ _ h hy0C ?_)
+      refine hc (triX hd12 hd13) (push {(triX hd12 hd13), (triMap hd12 hd13) y, (triX hd12 hd13)} (by simp) (by simp) (fun h => absurd hsC h) ?_ _ h hy0C ?_)
       · intro q hq hqT
         simp only [Finset.mem_insert, Finset.mem_singleton] at hqT
         rcases hqT with h' | h' | h'
@@ -127,7 +125,7 @@ theorem sepContractible_of_triContract_X {c y : V} (hcC : InC x₁ x₂ x₃ c)
         have := hπinj hy0C hyC e
         exact (hQ.right h).1 (by rw [this]; simp)
     · exact absurd hsC (h ▸ (yOf_adj hd12 hd13 hd23 hN1 hN2 hN3 hy1 hy2 hy3 hc0).2)
-  · -- the separator of `G / C` is `{X, π y, π s}`
+  · -- the separator of `G / C` is `{(triX hd12 hd13), (triMap hd12 hd13) y, (triMap hd12 hd13) s}`
     obtain ⟨c1, hc1, hc1c, hc1c0⟩ := exists_C_ne hd12 hd13 hd23 c c0
     have hc1S : c1 ∉ ({c, y, s} : Finset V) := by
       rw [hSm]
@@ -145,7 +143,7 @@ theorem sepContractible_of_triContract_X {c y : V} (hcC : InC x₁ x₂ x₃ c)
         · exact ⟨_, h', h1.2, fun e => (hQ.right h').1 (by rw [e]; simp)⟩
         · exact absurd (yOf_inj hd12 hd13 hd23 hy12 hy13 hy23 hc0 hc1 (h.trans h'.symm))
             (Ne.symm hc1c0)
-    refine hc (π s) (push {X, π y, π s} (by simp) (by simp) (fun _ => by simp) ?_ r hr hrC ?_)
+    refine hc ((triMap hd12 hd13) s) (push {(triX hd12 hd13), (triMap hd12 hd13) y, (triMap hd12 hd13) s} (by simp) (by simp) (fun _ => by simp) ?_ r hr hrC ?_)
     · intro q hq hqT
       simp only [Finset.mem_insert, Finset.mem_singleton] at hqT
       have hqC := hQC q hq
@@ -167,31 +165,29 @@ theorem good_of_triContract [DecidableRel G.Adj] [DecidableRel (triContract G x�
     (hw : (triContract G x₁ x₂ x₃).degree a + (triContract G x₁ x₂ x₃).degree b ≤ t)
     (hc : SepContractible (triContract G x₁ x₂ x₃) a b) :
     ∃ u v, G.Adj u v ∧ G.degree u + G.degree v ≤ t ∧ SepContractible G u v := by
-  set π := triMap hd12 hd13 with hπ
-  set X := triX hd12 hd13 with hX
   have hdX := degree_triX hd12 hd13 hd23 hN1 hN2 hN3 hy1 hy2 hy3 hy12 hy13 hy23
     (G := G)
   have hdeg := hdC
   -- the vertices of `G / C` other than `X` are images of vertices outside the triangle
-  have hnotX : ∀ c : {v : V // v ≠ x₂ ∧ v ≠ x₃}, c ≠ X → ¬ InC x₁ x₂ x₃ c.1 := by
+  have hnotX : ∀ c : {v : V // v ≠ x₂ ∧ v ≠ x₃}, c ≠ (triX hd12 hd13) → ¬ InC x₁ x₂ x₃ c.1 := by
     intro c hc hcC
     unfold InC at hcC
     rcases hcC with h | h | h
     · exact hc (Subtype.ext h)
     · exact c.2.1 h
     · exact c.2.2 h
-  have hdegc : ∀ c : {v : V // v ≠ x₂ ∧ v ≠ x₃}, c ≠ X →
+  have hdegc : ∀ c : {v : V // v ≠ x₂ ∧ v ≠ x₃}, c ≠ (triX hd12 hd13) →
       (triContract G x₁ x₂ x₃).degree c = G.degree c.1 := by
     intro c hc
     have := degree_triMap hd12 hd13 hd23 hN1 hN2 hN3 hy1 hy2 hy3 hy12 hy13 hy23
       (G := G) (hnotX c hc)
     rwa [triMap_val] at this
   -- an edge at `X`
-  have atX : ∀ b : {v : V // v ≠ x₂ ∧ v ≠ x₃}, (triContract G x₁ x₂ x₃).Adj X b →
-      3 + (triContract G x₁ x₂ x₃).degree b ≤ t → SepContractible (triContract G x₁ x₂ x₃) X b →
+  have atX : ∀ b : {v : V // v ≠ x₂ ∧ v ≠ x₃}, (triContract G x₁ x₂ x₃).Adj (triX hd12 hd13) b →
+      3 + (triContract G x₁ x₂ x₃).degree b ≤ t → SepContractible (triContract G x₁ x₂ x₃) (triX hd12 hd13) b →
       ∃ u v, G.Adj u v ∧ G.degree u + G.degree v ≤ t ∧ SepContractible G u v := by
     intro b hXb hwb hcb
-    have hbX : b ≠ X := fun e => (triContract G x₁ x₂ x₃).loopless.irrefl _ (e ▸ hXb)
+    have hbX : b ≠ (triX hd12 hd13) := fun e => (triContract G x₁ x₂ x₃).loopless.irrefl _ (e ▸ hXb)
     have hb := (triContract_adj_X hd12 hd13 hd23 hN1 hN2 hN3 hy1 hy2 hy3).1 hXb
     obtain ⟨c, hcC, hcb⟩ : ∃ c, InC x₁ x₂ x₃ c ∧ G.Adj c b.1 := by
       rcases hb with h | h | h
@@ -202,10 +198,10 @@ theorem good_of_triContract [DecidableRel G.Adj] [DecidableRel (triContract G x�
     refine sepContractible_of_triContract_X h3 h7 hd12 hd13 hd23 hN1 hN2 hN3 hy1 hy2 hy3 hy12
       hy13 hy23 hcC (hnotX b hbX) hcb ?_
     rwa [triMap_val]
-  by_cases haX : a = X
+  by_cases haX : a = (triX hd12 hd13)
   · subst haX
     exact atX b hab (by rw [← hdX]; exact hw) hc
-  by_cases hbX : b = X
+  by_cases hbX : b = (triX hd12 hd13)
   · subst hbX
     exact atX a hab.symm (by rw [← hdX]; omega) (sepContractible_comm hc)
   refine ⟨a.1, b.1, ?_, by rw [← hdegc a haX, ← hdegc b hbX]; exact hw, ?_⟩

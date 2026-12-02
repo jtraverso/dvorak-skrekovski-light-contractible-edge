@@ -155,7 +155,8 @@ theorem vsum_eq (v : W) (hpos : 0 < H.degree v) :
       ∑ d ∈ outDarts (H := H) v, takeI H X d.snd + ∑ d ∈ outDarts (H := H) v, specVal M X d.symm := by
   have hFk : (outDarts (H := H) v).card = H.degree v := H.dart_fst_fiber_card_eq_degree v
   have hmem : ∀ d ∈ outDarts (H := H) v, d.fst = v := fun d hd => (Finset.mem_filter.1 hd).2
-  simp only [vPart, Finset.sum_add_distrib, Finset.sum_sub_distrib]
+  simp only [vPart]
+  rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_add_distrib]
   have hA : ∑ d ∈ outDarts (H := H) v, (1 - 6 / (H.degree d.fst : ℚ)) = H.degree v - 6 := by
     rw [Finset.sum_congr rfl (fun d hd => show (1 - 6 / (H.degree d.fst : ℚ)) =
       1 - 6 / (H.degree v : ℚ) by rw [hmem d hd]), Finset.sum_const, hFk, nsmul_eq_mul]
@@ -221,7 +222,7 @@ theorem vsum_nonneg_interior (δ Wt : ℕ) (hδ3 : 3 ≤ δ) (hdeg : ∀ v, v �
     have hmpos : (0 : ℚ) < m := by exact_mod_cast (by omega : 0 < m)
     have hC : ∑ d ∈ F, takeI H X d.snd ≤ S.card * (6 / (m : ℚ) - 1) := by
       have : ∑ d ∈ F, takeI H X d.snd = ∑ d ∈ S, (6 - (H.degree d.snd : ℚ)) / H.degree d.snd := by
-        rw [hS, Finset.sum_filter]
+        rw [hS, Finset.sum_filter (s := F)]
         refine Finset.sum_congr rfl (fun d _ => ?_)
         unfold takeI
         rfl

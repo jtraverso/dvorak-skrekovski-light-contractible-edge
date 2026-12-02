@@ -107,7 +107,7 @@ theorem conn3_onSide (h3 : Conn3 G) (h12 : G.Adj x₁ x₂) (h13 : G.Adj x₁ x�
     by_contra hn
     push Not at hn
     have hsub : (C.attach.map ⟨fun c => (⟨c.1, (hFm c.1).2 (Or.inr c.2)⟩ : {v : V // v ∈ F}),
-        fun c c' h => Subtype.ext (congrArg Subtype.val h)⟩) ⊆ T := by
+        fun c c' h => Subtype.ext (by have h' := congrArg Subtype.val h; exact h')⟩) ⊆ T := by
       intro a ha
       obtain ⟨c, -, rfl⟩ := Finset.mem_map.1 ha
       exact hn _ c.2

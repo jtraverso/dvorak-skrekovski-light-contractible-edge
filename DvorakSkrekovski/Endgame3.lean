@@ -105,7 +105,7 @@ theorem endgame (t : ℕ) (ht : t = 11 ∨ t = 13) (h3 : Conn3 G) (hG : IsPlanar
     obtain ⟨k, hk⟩ : K.Nonempty := Finset.card_pos.1 (by omega)
     set G' := onSet G F with hG'
     letI : DecidableRel G'.Adj := Classical.decRel _
-    have hc3 : Conn3 G' := conn3_onSide h3 h12 h13 h23 hKC hKcl hK2 hqK hqC
+    have hc3 : Conn3 G' := conn3_onSide h3 h12 h13 h23 hKC hKcl (by omega) hqK hqC
     have hcap := isPlanar_cap_onSide hG h3 hKC hKcl hk hqK hqC h1 h2 h3'
     have hcard : 5 ≤ Fintype.card {v : V // v ∈ F} := by
       rw [Fintype.card_coe, hF, Finset.card_union_of_disjoint hKC, hC,
@@ -241,7 +241,7 @@ theorem endgame (t : ℕ) (ht : t = 11 ∨ t = 13) (h3 : Conn3 G) (hG : IsPlanar
   · -- every side of every separating triangle has one vertex: Kotzig's theorem
     push Not at hex
     obtain ⟨u, v, huv, hlt⟩ : ∃ u v, G.Adj u v ∧ G.degree u + G.degree v ≤ t := by
-      haveI : Nonempty V := Fintype.card_pos_iff.1 (by omega)
+      have : Nonempty V := Fintype.card_pos_iff.1 (by omega)
       rcases ht with ht | ht
       · obtain ⟨u, v, h, hw⟩ := Kotzig.light_edge_minDegree_four hG (h11 ht)
         exact ⟨u, v, h, by omega⟩

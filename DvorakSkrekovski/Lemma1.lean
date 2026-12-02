@@ -193,7 +193,9 @@ theorem exists_light_edge_avoiding_aux (δ Wt : ℕ) (hδ3 : 3 ≤ δ) (hW : 11 
           · exact hc
         have heq : ({a, b, c} : Finset V) = {x, y, z} := by
           refine Finset.eq_of_subset_of_card_le hsub ?_
-          rw [Finset.card_insert_of_notMem (by simp [hab', hac']), Finset.card_pair hbc.ne]
+          have h3abc : ({a, b, c} : Finset V).card = 3 := by
+            rw [Finset.card_insert_of_notMem (by simp [hab', hac']), Finset.card_pair hbc.ne]
+          rw [h3abc]
           exact Finset.card_le_three
         intro t ht
         have : t ∈ ({x, y, z} : Finset V) := by simpa using ht

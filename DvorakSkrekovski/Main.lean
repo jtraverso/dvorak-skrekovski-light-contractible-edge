@@ -46,13 +46,15 @@ theorem third_ne {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} (h3
     (by simp) ?_ ?_ (q := o) (by simp [ho.1, ho.2.1]) (by simp [ho.2.2.1, ho.2.2.2])
   · intro v hv hvT
     simp only [Finset.mem_insert, Finset.mem_singleton] at hv hvT
-    rcases hv with rfl | rfl
-    · rcases hvT with h | h
-      · exact G.loopless.irrefl v (by rw [← h] at hp ⊢; exact ((hp _).2 (Or.inr (Or.inl rfl))))
-      · exact G.loopless.irrefl v (by rw [← h] at hp ⊢; exact ((hp _).2 (Or.inr (Or.inr rfl))))
-    · rcases hvT with h | h
-      · exact G.loopless.irrefl v (by rw [← h] at hq ⊢; exact ((hq _).2 (Or.inr (Or.inl rfl))))
-      · exact G.loopless.irrefl v (by rw [← h] at hq ⊢; exact ((hq _).2 (Or.inr (Or.inr rfl))))
+    have hpr : p ≠ r := G.ne_of_adj ((hp r).2 (Or.inr (Or.inl rfl)))
+    have hpy : p ≠ y := G.ne_of_adj ((hp y).2 (Or.inr (Or.inr rfl)))
+    have hqr : q ≠ r := G.ne_of_adj ((hq r).2 (Or.inr (Or.inl rfl)))
+    have hqy : q ≠ y := G.ne_of_adj ((hq y).2 (Or.inr (Or.inr rfl)))
+    rcases hv with hv | hv <;> rcases hvT with h | h <;> rw [hv] at h
+    · exact hpr h
+    · exact hpy h
+    · exact hqr h
+    · exact hqy h
   · intro v hv w hvw
     simp only [Finset.mem_insert, Finset.mem_singleton] at hv ⊢
     rcases hv with rfl | rfl
@@ -98,9 +100,9 @@ theorem main_aux (t : ℕ) (ht : t = 11 ∨ t = 13) (N : ℕ) :
     have hy12 : y₁ ≠ y₂ := fun e => third_ne h3 h7 (p := p) (q := q) (r := r) (y := y₁) hN1
       (by rw [e]; exact hN2)
     have hy13 : y₁ ≠ y₃ := fun e => third_ne h3 h7 (p := p) (q := r) (r := q) (y := y₁)
-      (fun w => by rw [hN1 w]; tauto) (fun w => by rw [hN3 w, e]; tauto)
+      (fun w => by rw [hN1 w] <;> tauto) (fun w => by rw [hN3 w, e] <;> tauto)
     have hy23 : y₂ ≠ y₃ := fun e => third_ne h3 h7 (p := q) (q := r) (r := p) (y := y₂)
-      (fun w => by rw [hN2 w]; tauto) (fun w => by rw [hN3 w, e]; tauto)
+      (fun w => by rw [hN2 w] <;> tauto) (fun w => by rw [hN3 w, e] <;> tauto)
     have hd12 : p ≠ q := hpq.ne
     have hd13 : p ≠ r := hpr.ne
     have hd23 : q ≠ r := hqr.ne

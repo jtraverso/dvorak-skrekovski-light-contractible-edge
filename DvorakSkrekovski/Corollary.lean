@@ -89,15 +89,17 @@ theorem card_neighborSet_contractEdge_le [DecidableRel G.Adj] {u v : V} (huv : G
           Finset.mem_union_left _ ((G.mem_neighborFinset _ _).2 h.symm)⟩⟩
       · exact absurd (Subtype.ext h1) (fun e => hne e.symm)
     · intro b b' h
-      exact Subtype.ext (Subtype.ext (congrArg Subtype.val h))
+      exact Subtype.ext (Subtype.ext (by have h' := congrArg Subtype.val h; exact h'))
   have hcard : T.card + 2 = (G.neighborFinset u ∪ G.neighborFinset v).card := by
     have hu : u ∈ G.neighborFinset u ∪ G.neighborFinset v :=
       Finset.mem_union_right _ ((G.mem_neighborFinset _ _).2 huv.symm)
     have hv : v ∈ (G.neighborFinset u ∪ G.neighborFinset v).erase u :=
       Finset.mem_erase.2 ⟨huv.ne.symm, Finset.mem_union_left _ ((G.mem_neighborFinset _ _).2 huv)⟩
-    rw [hT, Finset.card_erase_of_mem hv, Finset.card_erase_of_mem hu]
-    have := Finset.card_pos.2 ⟨v, hv⟩
-    have := Finset.card_pos.2 ⟨u, hu⟩
+    have e1 := Finset.card_erase_of_mem hu
+    have e2 := Finset.card_erase_of_mem hv
+    have p1 := Finset.card_pos.2 ⟨v, hv⟩
+    have hT' : T.card = (((G.neighborFinset u ∪ G.neighborFinset v).erase u).erase v).card := by
+      rw [hT]
     omega
   have hunion := Finset.card_union_le (G.neighborFinset u) (G.neighborFinset v)
   rw [G.card_neighborFinset_eq_degree, G.card_neighborFinset_eq_degree] at hunion
