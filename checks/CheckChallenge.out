@@ -1,0 +1,301 @@
+@DvorakSkrekovskiTheorem.dvorak_skrekovski.{u_1} : ∀ {V : Type u_1} [inst : Fintype.{u_1} V]
+  [inst_1 : DecidableEq.{u_1 + 1} V] {G : SimpleGraph.{u_1} V}
+  [inst_2 : @DecidableRel.{u_1 + 1, u_1 + 1} V V (@SimpleGraph.Adj.{u_1} V G)]
+  (hG : @DvorakSkrekovskiTheorem.IsPlanar.{u_1} V G) (h3 : @DvorakSkrekovskiTheorem.ThreeConnected.{u_1} V inst G)
+  (h5 :
+    @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))
+      (@Fintype.card.{u_1} V inst)),
+  And
+    (@Exists.{u_1 + 1} V fun (u : V) =>
+      @Exists.{u_1 + 1} V fun (v : V) =>
+        And (@SimpleGraph.Adj.{u_1} V G u v)
+          (And
+            (@LE.le.{0} Nat instLENat
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                (@SimpleGraph.degree.{u_1} V G u
+                  (@Subtype.fintype.{u_1} V
+                    (@Membership.mem.{u_1, u_1} V (Set.{u_1} V) (@Set.instMembership.{u_1} V)
+                      (@SimpleGraph.neighborSet.{u_1} V G u))
+                    (fun (a : V) => @SimpleGraph.neighborSet.memDecidable.{u_1} V G u inst_2 a) inst))
+                (@SimpleGraph.degree.{u_1} V G v
+                  (@Subtype.fintype.{u_1} V
+                    (@Membership.mem.{u_1, u_1} V (Set.{u_1} V) (@Set.instMembership.{u_1} V)
+                      (@SimpleGraph.neighborSet.{u_1} V G v))
+                    (fun (a : V) => @SimpleGraph.neighborSet.memDecidable.{u_1} V G v inst_2 a) inst)))
+              (@OfNat.ofNat.{0} Nat (nat_lit 13) (instOfNatNat (nat_lit 13))))
+            (@DvorakSkrekovskiTheorem.ThreeConnected.{u_1} (@Subtype.{u_1 + 1} V fun (w : V) => @Ne.{u_1 + 1} V w v)
+              (@Subtype.fintype.{u_1} V (fun (w : V) => @Ne.{u_1 + 1} V w v)
+                (fun (a : V) => @instDecidableNot (@Eq.{u_1 + 1} V a v) (inst_1 a v)) inst)
+              (@DvorakSkrekovskiTheorem.contractEdge.{u_1} V G u v))))
+    ((∀ (v : V),
+        @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+          (@SimpleGraph.degree.{u_1} V G v
+            (@Subtype.fintype.{u_1} V
+              (@Membership.mem.{u_1, u_1} V (Set.{u_1} V) (@Set.instMembership.{u_1} V)
+                (@SimpleGraph.neighborSet.{u_1} V G v))
+              (fun (a : V) => @SimpleGraph.neighborSet.memDecidable.{u_1} V G v inst_2 a) inst))) →
+      @Exists.{u_1 + 1} V fun (u : V) =>
+        @Exists.{u_1 + 1} V fun (v : V) =>
+          And (@SimpleGraph.Adj.{u_1} V G u v)
+            (And
+              (@LE.le.{0} Nat instLENat
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                  (@SimpleGraph.degree.{u_1} V G u
+                    (@Subtype.fintype.{u_1} V
+                      (@Membership.mem.{u_1, u_1} V (Set.{u_1} V) (@Set.instMembership.{u_1} V)
+                        (@SimpleGraph.neighborSet.{u_1} V G u))
+                      (fun (a : V) => @SimpleGraph.neighborSet.memDecidable.{u_1} V G u inst_2 a) inst))
+                  (@SimpleGraph.degree.{u_1} V G v
+                    (@Subtype.fintype.{u_1} V
+                      (@Membership.mem.{u_1, u_1} V (Set.{u_1} V) (@Set.instMembership.{u_1} V)
+                        (@SimpleGraph.neighborSet.{u_1} V G v))
+                      (fun (a : V) => @SimpleGraph.neighborSet.memDecidable.{u_1} V G v inst_2 a) inst)))
+                (@OfNat.ofNat.{0} Nat (nat_lit 11) (instOfNatNat (nat_lit 11))))
+              (@DvorakSkrekovskiTheorem.ThreeConnected.{u_1} (@Subtype.{u_1 + 1} V fun (w : V) => @Ne.{u_1 + 1} V w v)
+                (@Subtype.fintype.{u_1} V (fun (w : V) => @Ne.{u_1 + 1} V w v)
+                  (fun (a : V) => @instDecidableNot (@Eq.{u_1 + 1} V a v) (inst_1 a v)) inst)
+                (@DvorakSkrekovskiTheorem.contractEdge.{u_1} V G u v))))
+@DvorakSkrekovskiTheorem.light_edge_avoiding_face.{u_1} : ∀ {V : Type u_1} [inst : Fintype.{u_1} V]
+  [DecidableEq.{u_1 + 1} V] {G : SimpleGraph.{u_1} V}
+  [inst_2 : @DecidableRel.{u_1 + 1, u_1 + 1} V V (@SimpleGraph.Adj.{u_1} V G)] {x y z : V}
+  (h3 : @DvorakSkrekovskiTheorem.ThreeConnected.{u_1} V inst G)
+  (h5 :
+    @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5))) (@Fintype.card.{u_1} V inst))
+  (hxy : @SimpleGraph.Adj.{u_1} V G x y) (hxz : @SimpleGraph.Adj.{u_1} V G x z) (hyz : @SimpleGraph.Adj.{u_1} V G y z)
+  (hcap : @DvorakSkrekovskiTheorem.IsPlanar.{u_1} (Option.{u_1} V) (@DvorakSkrekovskiTheorem.capGraph.{u_1} V G x y z)),
+  And
+    (@Exists.{u_1 + 1} V fun (u : V) =>
+      @Exists.{u_1 + 1} V fun (v : V) =>
+        And (@SimpleGraph.Adj.{u_1} V G u v)
+          (And (@Ne.{u_1 + 1} V u x)
+            (And (@Ne.{u_1 + 1} V u y)
+              (And (@Ne.{u_1 + 1} V u z)
+                (And (@Ne.{u_1 + 1} V v x)
+                  (And (@Ne.{u_1 + 1} V v y)
+                    (And (@Ne.{u_1 + 1} V v z)
+                      (@LE.le.{0} Nat instLENat
+                        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                          (@SimpleGraph.degree.{u_1} V G u
+                            (@Subtype.fintype.{u_1} V
+                              (@Membership.mem.{u_1, u_1} V (Set.{u_1} V) (@Set.instMembership.{u_1} V)
+                                (@SimpleGraph.neighborSet.{u_1} V G u))
+                              (fun (a : V) => @SimpleGraph.neighborSet.memDecidable.{u_1} V G u inst_2 a) inst))
+                          (@SimpleGraph.degree.{u_1} V G v
+                            (@Subtype.fintype.{u_1} V
+                              (@Membership.mem.{u_1, u_1} V (Set.{u_1} V) (@Set.instMembership.{u_1} V)
+                                (@SimpleGraph.neighborSet.{u_1} V G v))
+                              (fun (a : V) => @SimpleGraph.neighborSet.memDecidable.{u_1} V G v inst_2 a) inst)))
+                        (@OfNat.ofNat.{0} Nat (nat_lit 13) (instOfNatNat (nat_lit 13)))))))))))
+    ((∀ (w : V),
+        @Ne.{u_1 + 1} V w x →
+          @Ne.{u_1 + 1} V w y →
+            @Ne.{u_1 + 1} V w z →
+              @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+                (@SimpleGraph.degree.{u_1} V G w
+                  (@Subtype.fintype.{u_1} V
+                    (@Membership.mem.{u_1, u_1} V (Set.{u_1} V) (@Set.instMembership.{u_1} V)
+                      (@SimpleGraph.neighborSet.{u_1} V G w))
+                    (fun (a : V) => @SimpleGraph.neighborSet.memDecidable.{u_1} V G w inst_2 a) inst))) →
+      @Exists.{u_1 + 1} V fun (u : V) =>
+        @Exists.{u_1 + 1} V fun (v : V) =>
+          And (@SimpleGraph.Adj.{u_1} V G u v)
+            (And (@Ne.{u_1 + 1} V u x)
+              (And (@Ne.{u_1 + 1} V u y)
+                (And (@Ne.{u_1 + 1} V u z)
+                  (And (@Ne.{u_1 + 1} V v x)
+                    (And (@Ne.{u_1 + 1} V v y)
+                      (And (@Ne.{u_1 + 1} V v z)
+                        (@LE.le.{0} Nat instLENat
+                          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                            (@SimpleGraph.degree.{u_1} V G u
+                              (@Subtype.fintype.{u_1} V
+                                (@Membership.mem.{u_1, u_1} V (Set.{u_1} V) (@Set.instMembership.{u_1} V)
+                                  (@SimpleGraph.neighborSet.{u_1} V G u))
+                                (fun (a : V) => @SimpleGraph.neighborSet.memDecidable.{u_1} V G u inst_2 a) inst))
+                            (@SimpleGraph.degree.{u_1} V G v
+                              (@Subtype.fintype.{u_1} V
+                                (@Membership.mem.{u_1, u_1} V (Set.{u_1} V) (@Set.instMembership.{u_1} V)
+                                  (@SimpleGraph.neighborSet.{u_1} V G v))
+                                (fun (a : V) => @SimpleGraph.neighborSet.memDecidable.{u_1} V G v inst_2 a) inst)))
+                          (@OfNat.ofNat.{0} Nat (nat_lit 11) (instOfNatNat (nat_lit 11)))))))))))
+@DvorakSkrekovskiTheorem.splitConstructible : ∀ {W : Type} [inst : Fintype.{0} W] [DecidableEq.{1} W]
+  (H : SimpleGraph.{0} W) (hH : @DvorakSkrekovskiTheorem.IsPlanar.{0} W H)
+  (h3 : @DvorakSkrekovskiTheorem.ThreeConnected.{0} W inst H), @DvorakSkrekovskiTheorem.SplitConstructible W inst H
+def DvorakSkrekovskiTheorem.numClasses.{u_1} : {α : Type u_1} → (s : Setoid.{u_1 + 1} α) → Nat :=
+fun {α : Type u_1} (s : Setoid.{u_1 + 1} α) => Nat.card.{u_1} (@Quotient.{u_1 + 1} α s)
+def DvorakSkrekovskiTheorem.cycleCount.{u_1} : {α : Type u_1} → (π : Equiv.Perm.{u_1 + 1} α) → Nat :=
+fun {α : Type u_1} (π : Equiv.Perm.{u_1 + 1} α) =>
+  @DvorakSkrekovskiTheorem.numClasses.{u_1} α (@Equiv.Perm.SameCycle.setoid.{u_1} α π)
+def DvorakSkrekovskiTheorem.compSetoid.{u_1} : {α : Type u_1} → (σ τ : Equiv.Perm.{u_1 + 1} α) → Setoid.{u_1 + 1} α :=
+fun {α : Type u_1} (σ τ : Equiv.Perm.{u_1 + 1} α) =>
+  @Setoid.mk.{u_1 + 1} α
+    (@Relation.EqvGen.{u_1} α fun (a b : α) =>
+      Or
+        (@Eq.{u_1 + 1} α b
+          (@DFunLike.coe.{u_1 + 1, u_1 + 1, u_1 + 1} (Equiv.Perm.{u_1 + 1} α) α (fun (x : α) => α)
+            (@EquivLike.toFunLike.{u_1 + 1, u_1 + 1, u_1 + 1} (Equiv.Perm.{u_1 + 1} α) α α
+              (@Equiv.instEquivLike.{u_1 + 1, u_1 + 1} α α))
+            σ a))
+        (@Eq.{u_1 + 1} α b
+          (@DFunLike.coe.{u_1 + 1, u_1 + 1, u_1 + 1} (Equiv.Perm.{u_1 + 1} α) α (fun (x : α) => α)
+            (@EquivLike.toFunLike.{u_1 + 1, u_1 + 1, u_1 + 1} (Equiv.Perm.{u_1 + 1} α) α α
+              (@Equiv.instEquivLike.{u_1 + 1, u_1 + 1} α α))
+            τ a)))
+    (@DvorakSkrekovskiTheorem.compSetoid._proof_1.{u_1} α σ τ)
+def DvorakSkrekovskiTheorem.numComponents.{u_1} : {α : Type u_1} → (σ τ : Equiv.Perm.{u_1 + 1} α) → Nat :=
+fun {α : Type u_1} (σ τ : Equiv.Perm.{u_1 + 1} α) =>
+  @DvorakSkrekovskiTheorem.numClasses.{u_1} α (@DvorakSkrekovskiTheorem.compSetoid.{u_1} α σ τ)
+def DvorakSkrekovskiTheorem.eulerDefect.{u_1} : {α : Type u_1} → (σ τ : Equiv.Perm.{u_1 + 1} α) → Int :=
+fun {α : Type u_1} (σ τ : Equiv.Perm.{u_1 + 1} α) =>
+  @HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+    (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+        (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+          (@Nat.cast.{0} Int instNatCastInt (Nat.card.{u_1} α))
+          (@HMul.hMul.{0, 0, 0} Int Int Int (@instHMul.{0} Int Int.instMul)
+            (@OfNat.ofNat.{0} Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+            (@Nat.cast.{0} Int instNatCastInt (@DvorakSkrekovskiTheorem.numComponents.{u_1} α σ τ))))
+        (@Nat.cast.{0} Int instNatCastInt (@DvorakSkrekovskiTheorem.cycleCount.{u_1} α σ)))
+      (@Nat.cast.{0} Int instNatCastInt (@DvorakSkrekovskiTheorem.cycleCount.{u_1} α τ)))
+    (@Nat.cast.{0} Int instNatCastInt
+      (@DvorakSkrekovskiTheorem.cycleCount.{u_1} α
+        (@HMul.hMul.{u_1, u_1, u_1} (Equiv.Perm.{u_1 + 1} α) (Equiv.Perm.{u_1 + 1} α) (Equiv.Perm.{u_1 + 1} α)
+          (@instHMul.{u_1} (Equiv.Perm.{u_1 + 1} α) (@Equiv.Perm.instMul.{u_1} α)) σ τ)))
+def DvorakSkrekovskiTheorem.dartSymm.{u_1} : {V : Type u_1} →
+  (G : SimpleGraph.{u_1} V) → Equiv.Perm.{u_1 + 1} (@SimpleGraph.Dart.{u_1} V G) :=
+fun {V : Type u_1} (G : SimpleGraph.{u_1} V) =>
+  @Function.Involutive.toPerm.{u_1 + 1} (@SimpleGraph.Dart.{u_1} V G) (@SimpleGraph.Dart.symm.{u_1} V G)
+    (@SimpleGraph.Dart.symm_involutive.{u_1} V G)
+structure DvorakSkrekovskiTheorem.IsRotationSystem.{u_1} {V : Type u_1} (G : SimpleGraph.{u_1} V)
+  (σ : Equiv.Perm.{u_1 + 1} (@SimpleGraph.Dart.{u_1} V G)) : Prop
+number of parameters: 3
+fields:
+  DvorakSkrekovskiTheorem.IsRotationSystem.fst_apply.{u_1} : ∀ (d : @SimpleGraph.Dart.{u_1} V G),
+      @Eq.{u_1 + 1} V
+        (@Prod.fst.{u_1, u_1} V V
+          (@SimpleGraph.Dart.toProd.{u_1} V G
+            (@DFunLike.coe.{u_1 + 1, u_1 + 1, u_1 + 1} (Equiv.Perm.{u_1 + 1} (@SimpleGraph.Dart.{u_1} V G))
+              (@SimpleGraph.Dart.{u_1} V G) (fun (x : @SimpleGraph.Dart.{u_1} V G) => @SimpleGraph.Dart.{u_1} V G)
+              (@EquivLike.toFunLike.{u_1 + 1, u_1 + 1, u_1 + 1} (Equiv.Perm.{u_1 + 1} (@SimpleGraph.Dart.{u_1} V G))
+                (@SimpleGraph.Dart.{u_1} V G) (@SimpleGraph.Dart.{u_1} V G)
+                (@Equiv.instEquivLike.{u_1 + 1, u_1 + 1} (@SimpleGraph.Dart.{u_1} V G) (@SimpleGraph.Dart.{u_1} V G)))
+              σ d)))
+        (@Prod.fst.{u_1, u_1} V V (@SimpleGraph.Dart.toProd.{u_1} V G d))
+  DvorakSkrekovskiTheorem.IsRotationSystem.sameCycle.{u_1} : ∀ (d e : @SimpleGraph.Dart.{u_1} V G),
+      @Eq.{u_1 + 1} V (@Prod.fst.{u_1, u_1} V V (@SimpleGraph.Dart.toProd.{u_1} V G d))
+          (@Prod.fst.{u_1, u_1} V V (@SimpleGraph.Dart.toProd.{u_1} V G e)) →
+        @Equiv.Perm.SameCycle.{u_1} (@SimpleGraph.Dart.{u_1} V G) σ d e
+constructor:
+  DvorakSkrekovskiTheorem.IsRotationSystem.mk.{u_1} {V : Type u_1} {G : SimpleGraph.{u_1} V}
+    {σ : Equiv.Perm.{u_1 + 1} (@SimpleGraph.Dart.{u_1} V G)}
+    (fst_apply :
+      ∀ (d : @SimpleGraph.Dart.{u_1} V G),
+        @Eq.{u_1 + 1} V
+          (@Prod.fst.{u_1, u_1} V V
+            (@SimpleGraph.Dart.toProd.{u_1} V G
+              (@DFunLike.coe.{u_1 + 1, u_1 + 1, u_1 + 1} (Equiv.Perm.{u_1 + 1} (@SimpleGraph.Dart.{u_1} V G))
+                (@SimpleGraph.Dart.{u_1} V G) (fun (x : @SimpleGraph.Dart.{u_1} V G) => @SimpleGraph.Dart.{u_1} V G)
+                (@EquivLike.toFunLike.{u_1 + 1, u_1 + 1, u_1 + 1} (Equiv.Perm.{u_1 + 1} (@SimpleGraph.Dart.{u_1} V G))
+                  (@SimpleGraph.Dart.{u_1} V G) (@SimpleGraph.Dart.{u_1} V G)
+                  (@Equiv.instEquivLike.{u_1 + 1, u_1 + 1} (@SimpleGraph.Dart.{u_1} V G) (@SimpleGraph.Dart.{u_1} V G)))
+                σ d)))
+          (@Prod.fst.{u_1, u_1} V V (@SimpleGraph.Dart.toProd.{u_1} V G d)))
+    (sameCycle :
+      ∀ (d e : @SimpleGraph.Dart.{u_1} V G),
+        @Eq.{u_1 + 1} V (@Prod.fst.{u_1, u_1} V V (@SimpleGraph.Dart.toProd.{u_1} V G d))
+            (@Prod.fst.{u_1, u_1} V V (@SimpleGraph.Dart.toProd.{u_1} V G e)) →
+          @Equiv.Perm.SameCycle.{u_1} (@SimpleGraph.Dart.{u_1} V G) σ d e) :
+    @DvorakSkrekovskiTheorem.IsRotationSystem.{u_1} V G σ
+structure DvorakSkrekovskiTheorem.PlaneMap.{u_1} {V : Type u_1} (G : SimpleGraph.{u_1} V) : Type u_1
+number of parameters: 2
+fields:
+  DvorakSkrekovskiTheorem.PlaneMap.rot.{u_1} : Equiv.Perm.{u_1 + 1} (@SimpleGraph.Dart.{u_1} V G)
+  DvorakSkrekovskiTheorem.PlaneMap.isRotationSystem.{u_1} : @DvorakSkrekovskiTheorem.IsRotationSystem.{u_1} V G
+      (@DvorakSkrekovskiTheorem.PlaneMap.rot.{u_1} V G self)
+  DvorakSkrekovskiTheorem.PlaneMap.eulerDefect_eq_zero.{u_1} : @Eq.{1} Int
+      (@DvorakSkrekovskiTheorem.eulerDefect.{u_1} (@SimpleGraph.Dart.{u_1} V G)
+        (@DvorakSkrekovskiTheorem.PlaneMap.rot.{u_1} V G self) (@DvorakSkrekovskiTheorem.dartSymm.{u_1} V G))
+      (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))
+constructor:
+  DvorakSkrekovskiTheorem.PlaneMap.mk.{u_1} {V : Type u_1} {G : SimpleGraph.{u_1} V}
+    (rot : Equiv.Perm.{u_1 + 1} (@SimpleGraph.Dart.{u_1} V G))
+    (isRotationSystem : @DvorakSkrekovskiTheorem.IsRotationSystem.{u_1} V G rot)
+    (eulerDefect_eq_zero :
+      @Eq.{1} Int
+        (@DvorakSkrekovskiTheorem.eulerDefect.{u_1} (@SimpleGraph.Dart.{u_1} V G) rot
+          (@DvorakSkrekovskiTheorem.dartSymm.{u_1} V G))
+        (@OfNat.ofNat.{0} Int (nat_lit 0) (@instOfNat (nat_lit 0)))) :
+    @DvorakSkrekovskiTheorem.PlaneMap.{u_1} V G
+def DvorakSkrekovskiTheorem.IsPlanar.{u_1} : {V : Type u_1} → (G : SimpleGraph.{u_1} V) → Prop :=
+fun {V : Type u_1} (G : SimpleGraph.{u_1} V) => Nonempty.{u_1 + 1} (@DvorakSkrekovskiTheorem.PlaneMap.{u_1} V G)
+def DvorakSkrekovskiTheorem.ThreeConnected.{u_1} : {V : Type u_1} →
+  [Fintype.{u_1} V] → (G : SimpleGraph.{u_1} V) → Prop :=
+fun {V : Type u_1} [inst : Fintype.{u_1} V] (G : SimpleGraph.{u_1} V) =>
+  And
+    (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+      (@Fintype.card.{u_1} V inst))
+    (∀ (S : Finset.{u_1} V),
+      @LE.le.{0} Nat instLENat (@Finset.card.{u_1} V S) (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) →
+        @SimpleGraph.Connected.{u_1}
+          (@Set.Elem.{u_1} V
+            (@Set.ofPred.{u_1} V fun (v : V) =>
+              Not
+                (@Membership.mem.{u_1, u_1} V (Finset.{u_1} V)
+                  (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V)) S v)))
+          (@SimpleGraph.induce.{u_1} V
+            (@Set.ofPred.{u_1} V fun (v : V) =>
+              Not
+                (@Membership.mem.{u_1, u_1} V (Finset.{u_1} V)
+                  (@SetLike.instMembership.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V)) S v))
+            G))
+def DvorakSkrekovskiTheorem.contractEdge.{u_1} : {V : Type u_1} →
+  (G : SimpleGraph.{u_1} V) → (u v : V) → SimpleGraph.{u_1} (@Subtype.{u_1 + 1} V fun (w : V) => @Ne.{u_1 + 1} V w v) :=
+fun {V : Type u_1} (G : SimpleGraph.{u_1} V) (u v : V) =>
+  @SimpleGraph.fromRel.{u_1} (@Subtype.{u_1 + 1} V fun (w : V) => @Ne.{u_1 + 1} V w v)
+    fun (a b : @Subtype.{u_1 + 1} V fun (w : V) => @Ne.{u_1 + 1} V w v) =>
+    Or
+      (@SimpleGraph.Adj.{u_1} V G (@Subtype.val.{u_1 + 1} V (fun (w : V) => @Ne.{u_1 + 1} V w v) a)
+        (@Subtype.val.{u_1 + 1} V (fun (w : V) => @Ne.{u_1 + 1} V w v) b))
+      (And (@Eq.{u_1 + 1} V (@Subtype.val.{u_1 + 1} V (fun (w : V) => @Ne.{u_1 + 1} V w v) a) u)
+        (@SimpleGraph.Adj.{u_1} V G v (@Subtype.val.{u_1 + 1} V (fun (w : V) => @Ne.{u_1 + 1} V w v) b)))
+def DvorakSkrekovskiTheorem.capGraph.{u_1} : {V : Type u_1} →
+  (G : SimpleGraph.{u_1} V) → (x y z : V) → SimpleGraph.{u_1} (Option.{u_1} V) :=
+fun {V : Type u_1} (G : SimpleGraph.{u_1} V) (x y z : V) =>
+  @SimpleGraph.fromRel.{u_1} (Option.{u_1} V) fun (a b : Option.{u_1} V) =>
+    Or
+      (@Exists.{u_1 + 1} V fun (u : V) =>
+        @Exists.{u_1 + 1} V fun (v : V) =>
+          And (@Eq.{u_1 + 1} (Option.{u_1} V) a (@Option.some.{u_1} V u))
+            (And (@Eq.{u_1 + 1} (Option.{u_1} V) b (@Option.some.{u_1} V v)) (@SimpleGraph.Adj.{u_1} V G u v)))
+      (And (@Eq.{u_1 + 1} (Option.{u_1} V) a (@Option.none.{u_1} V))
+        (Or (@Eq.{u_1 + 1} (Option.{u_1} V) b (@Option.some.{u_1} V x))
+          (Or (@Eq.{u_1 + 1} (Option.{u_1} V) b (@Option.some.{u_1} V y))
+            (@Eq.{u_1 + 1} (Option.{u_1} V) b (@Option.some.{u_1} V z)))))
+inductive DvorakSkrekovskiTheorem.SplitConstructible : {V : Type} → [Fintype.{0} V] → SimpleGraph.{0} V → Prop
+number of parameters: 0
+constructors:
+DvorakSkrekovskiTheorem.SplitConstructible.tetrahedron : ∀ {V : Type} [inst : Fintype.{0} V] (G : SimpleGraph.{0} V),
+  @Eq.{1} Nat (@Fintype.card.{0} V inst) (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) →
+    @Eq.{1} (SimpleGraph.{0} V) G
+        (@Top.top.{0} (SimpleGraph.{0} V)
+          (@BooleanAlgebra.toTop.{0} (SimpleGraph.{0} V)
+            (@CompleteBooleanAlgebra.toBooleanAlgebra.{0} (SimpleGraph.{0} V)
+              (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{0} (SimpleGraph.{0} V)
+                (@SimpleGraph.completeAtomicBooleanAlgebra.{0} V))))) →
+      @DvorakSkrekovskiTheorem.SplitConstructible V inst G
+DvorakSkrekovskiTheorem.SplitConstructible.split : ∀ {V : Type} [inst : Fintype.{0} V] [inst_1 : DecidableEq.{1} V]
+  (G : SimpleGraph.{0} V) (u v : V) (huv : @SimpleGraph.Adj.{0} V G u v),
+  @DvorakSkrekovskiTheorem.ThreeConnected.{0} V inst G →
+    @DvorakSkrekovskiTheorem.IsPlanar.{0} V G →
+      @LE.le.{0} Nat instLENat
+          (Nat.card.{0}
+            (@Set.Elem.{0} (@Subtype.{1} V fun (w : V) => @Ne.{1} V w v)
+              (@SimpleGraph.neighborSet.{0} (@Subtype.{1} V fun (w : V) => @Ne.{1} V w v)
+                (@DvorakSkrekovskiTheorem.contractEdge.{0} V G u v)
+                (@Subtype.mk.{1} V (fun (w : V) => @Ne.{1} V w v) u (@SimpleGraph.Adj.ne.{0} V G u v huv)))))
+          (@OfNat.ofNat.{0} Nat (nat_lit 11) (instOfNatNat (nat_lit 11))) →
+        @DvorakSkrekovskiTheorem.SplitConstructible (@Subtype.{1} V fun (w : V) => @Ne.{1} V w v)
+            (@Subtype.fintype.{0} V (fun (w : V) => @Ne.{1} V w v)
+              (fun (a : V) => @instDecidableNot (@Eq.{1} V a v) (inst_1 a v)) inst)
+            (@DvorakSkrekovskiTheorem.contractEdge.{0} V G u v) →
+          @DvorakSkrekovskiTheorem.SplitConstructible V inst G
